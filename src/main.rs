@@ -142,7 +142,7 @@ fn main() {
         .map(|(l, (s, st))| (*l, *s, st.lines, st.files))
         .collect();
     rows.sort_by_key(|r| std::cmp::Reverse(r.2));
-    println!("{:<14} {:>9} {:>7}  {}", "Language", "Lines", "Files", "Memory-safe?");
+    println!("{:<14} {:>9} {:>7}  Memory-safe?", "Language", "Lines", "Files");
     for (l, s, lines, f) in rows {
         println!("{:<14} {:>9} {:>7}  {}", l, lines, f, if s { "yes" } else { "NO" });
     }
