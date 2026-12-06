@@ -83,7 +83,18 @@ fn walk(dir: &Path, scan: &mut Scan) {
             slot.1.lines += lines;
             slot.1.files += 1;
             if lang == "Rust" {
-                let n = text.matches("unsafe").count();
+                let needles = [
+                    concat!("uns", "afe {"),
+                    concat!("uns", "afe fn"),
+                    concat!("uns", "afe impl"),
+                    concat!("uns", "afe trait"),
+                    concat!("uns", "afe extern"),
+                ];
+                let n = text
+                    .lines()
+                    .filter(|l| !l.trim_start().starts_with("//"))
+                    .map(|l| needles.iter().filter(|k| l.contains(*k)).count())
+                    .sum::<usize>();
                 if n > 0 {
                     scan.rust_unsafe_mentions += n;
                     scan.rust_unsafe_files += 1;
@@ -148,7 +159,7 @@ fn main() {
     }
     if scan.rust_unsafe_mentions > 0 {
         println!(
-            "\nRust note: the word 'unsafe' appears {} times in {} files (includes comments).",
+            "\nRust note: {} unsafe blocks/fns/impls found in {} files (rough count).",
             scan.rust_unsafe_mentions, scan.rust_unsafe_files
         );
     }
