@@ -1,0 +1,8 @@
+[package]
+name = "memsafe"
+version = "0.1.0"
+edition = "2021"
+description = "One-page report of how much of a code base is in memory-safe vs memory-unsafe languages."
+license = "MIT OR Apache-2.0"
+
+[dependencies]
