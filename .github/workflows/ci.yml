@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release
+      - run: cargo clippy --release -- -D warnings
+      - name: Demo on this repo
+        run: ./target/release/memsafe .
+      - name: Demo on curl (mostly C)
+        run: |
+          git clone --depth 1 https://github.com/curl/curl /tmp/curl
+          ./target/release/memsafe /tmp/curl
+      - name: Demo on ripgrep (Rust)
+        run: |
+          git clone --depth 1 https://github.com/BurntSushi/ripgrep /tmp/rg
+          ./target/release/memsafe /tmp/rg
